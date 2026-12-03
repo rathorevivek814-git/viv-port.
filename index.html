@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vivek Rathore — WordPress & Frontend Developer</title>
+<meta name="description" content="Vivek Rathore — WordPress & Frontend Developer from Indore. Elementor, custom themes & plugins, SEO, performance and deployment.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0a14;
+  --bg-2:#13111f;
+  --card:#17152a;
+  --text:#efeaff;
+  --muted:#9b95b8;
+  --violet:#8b5cff;
+  --lime:#c8ff3d;
+  --pink:#ff4fa3;
+  --cyan:#3de2ff;
+  --line:rgba(239,234,255,.1);
+  --grot:'Space Grotesk',system-ui,sans-serif;
+  --serif:'Instrument Serif',Georgia,serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;overflow-x:hidden}
+body{background:var(--bg);color:var(--text);font-family:var(--grot);line-height:1.6;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+::selection{background:var(--lime);color:var(--bg)}
+.wrap{padding-inline:5vw;position:relative;z-index:1}
+
+/* animated background orbs */
+.orbs{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.orbs i{position:absolute;border-radius:50%;filter:blur(110px);opacity:.45;animation:float 18s ease-in-out infinite}
+.orbs i:nth-child(1){width:520px;height:520px;background:var(--violet);top:-160px;left:-120px}
+.orbs i:nth-child(2){width:420px;height:420px;background:var(--pink);top:40%;right:-160px;animation-delay:-6s;opacity:.25}
+.orbs i:nth-child(3){width:380px;height:380px;background:var(--cyan);bottom:-140px;left:30%;animation-delay:-12s;opacity:.18}
+@keyframes float{50%{transform:translate(60px,80px) scale(1.15)}}
+.noise{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* progress bar */
+.progress{position:fixed;top:0;left:0;height:3px;width:0;z-index:200;background:linear-gradient(90deg,var(--violet),var(--pink),var(--lime))}
+
+/* NAV */
+nav{position:fixed;top:16px;left:50%;transform:translateX(-50%);z-index:100;
+  display:flex;align-items:center;gap:6px;padding:7px;border-radius:100px;
+  background:rgba(23,21,42,.7);backdrop-filter:blur(16px);border:1px solid var(--line);font-size:14px}
+nav .logo{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-family:var(--serif);font-style:italic;font-size:20px;
+  background:linear-gradient(135deg,var(--violet),var(--pink))}
+nav a.l{padding:8px 16px;border-radius:100px;color:var(--muted);transition:.25s}
+nav a.l:hover,nav a.l.active{color:var(--bg);background:var(--lime)}
+nav .hire{padding:9px 18px;border-radius:100px;background:var(--text);color:var(--bg);font-weight:500}
+
+/* HERO */
+.hero{min-height:100vh;display:grid;grid-template-columns:1.25fr 1fr;align-items:center;gap:4vw;padding-top:120px;padding-bottom:60px}
+.badge{display:inline-flex;align-items:center;gap:10px;font-family:var(--mono);font-size:12px;padding:8px 14px;border:1px solid var(--line);border-radius:100px;background:rgba(200,255,61,.06);color:var(--lime);margin-bottom:28px}
+.badge i{width:8px;height:8px;border-radius:50%;background:var(--lime);animation:pulse 1.8s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(200,255,61,.6)}70%{box-shadow:0 0 0 10px rgba(200,255,61,0)}}
+.hero h1{font-size:clamp(52px,8.4vw,132px);line-height:.92;letter-spacing:-.045em;font-weight:700}
+.hero h1 .serif{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.02em}
+.grad{background:linear-gradient(100deg,var(--violet),var(--pink) 50%,var(--lime));-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% auto;animation:shine 6s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+.role{margin-top:26px;font-size:clamp(18px,1.8vw,24px);color:var(--muted)}
+.role b{color:var(--text);font-weight:500;border-bottom:2px solid var(--lime)}
+#rot{color:var(--lime);font-family:var(--mono);font-size:.9em}
+#rot::after{content:"_";animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero .cta{display:flex;gap:12px;margin-top:38px;flex-wrap:wrap}
+.btn{padding:15px 26px;border-radius:100px;font-weight:500;display:inline-flex;align-items:center;gap:10px;transition:.3s;border:1px solid var(--line)}
+.btn.main{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.btn.main:hover{transform:translateY(-3px);box-shadow:0 14px 40px -10px var(--lime)}
+.btn.ghost:hover{background:var(--text);color:var(--bg)}
+.hero-stats{display:flex;gap:40px;margin-top:50px;padding-top:28px;border-top:1px solid var(--line)}
+.hero-stats .n{font-size:42px;font-weight:700;line-height:1}
+.hero-stats .n span{color:var(--pink)}
+.hero-stats .l{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:6px}
+
+/* orbit visual */
+.orbit{position:relative;aspect-ratio:1;width:100%;max-width:520px;justify-self:center}
+.orbit .ring{position:absolute;inset:0;border:1px dashed rgba(239,234,255,.18);border-radius:50%;animation:spin 40s linear infinite}
+.orbit .ring.r2{inset:16%;animation-duration:28s;animation-direction:reverse;border-style:solid;border-color:rgba(139,92,255,.3)}
+.orbit .ring.r3{inset:32%;border:none;background:radial-gradient(circle,rgba(139,92,255,.35),transparent 70%)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.orbit .core{position:absolute;inset:36%;border-radius:50%;display:grid;place-items:center;text-align:center;
+  background:url('assests/img/viv.jpeg');box-shadow:0 0 80px -10px var(--violet)}
+.orbit .core b{font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(46px,6vw,78px);line-height:1}
+.orbit .planet{position:absolute;padding:9px 15px;border-radius:100px;font-family:var(--mono);font-size:12px;font-weight:600;white-space:nowrap;
+  background:var(--card);border:1px solid var(--line);animation:counter 40s linear infinite;box-shadow:0 10px 30px -10px rgba(0,0,0,.6)}
+.ring .planet{animation-name:counter}
+@keyframes counter{to{transform:rotate(-360deg)}}
+.ring.r2 .planet{animation-duration:28s;animation-direction:reverse}
+.p-wp{top:-4%;left:42%;color:var(--cyan)}
+.p-el{top:46%;right:-8%;color:var(--pink)}
+.p-js{bottom:-3%;left:40%;color:var(--lime)}
+.p-seo{top:46%;left:-6%;color:var(--violet)}
+.p-css{top:-6%;left:38%;color:var(--lime)}
+.p-git{bottom:-6%;left:38%;color:var(--pink)}
+
+/* MARQUEE */
+.marquee{overflow:hidden;white-space:nowrap;padding:22px 0;border-block:1px solid var(--line);background:var(--bg-2);position:relative;z-index:1}
+.marquee .track{display:inline-flex;animation:mq 38s linear infinite}
+.marquee span{font-size:clamp(26px,3.6vw,52px);font-weight:700;padding:0 26px;display:inline-flex;align-items:center;gap:52px;letter-spacing:-.02em}
+.marquee span:nth-child(odd){font-family:var(--serif);font-weight:400;font-style:italic;color:var(--lime)}
+.marquee span::after{content:"✺";color:var(--pink);font-size:.55em;font-style:normal}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* SECTIONS */
+section{padding:130px 0}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;margin-bottom:64px;flex-wrap:wrap}
+.kicker{font-family:var(--mono);font-size:13px;color:var(--lime);margin-bottom:16px;display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:34px;height:1px;background:var(--lime)}
+.head h2{font-size:clamp(42px,6vw,88px);line-height:.95;letter-spacing:-.04em;font-weight:700}
+.head h2 em{font-family:var(--serif);font-weight:400;color:var(--pink)}
+.head p{max-width:400px;color:var(--muted)}
+.reveal{opacity:0;transform:translateY(50px);transition:opacity .9s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.reveal.in{opacity:1;transform:none}
+
+/* ABOUT bento */
+.bento{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:minmax(170px,auto);gap:16px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:30px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
+.tile:hover{transform:translateY(-6px);border-color:rgba(200,255,61,.4)}
+.tile .tlab{font-family:var(--mono);font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+.t-intro{grid-column:span 2;grid-row:span 2;background:linear-gradient(160deg,#221b44,var(--card))}
+.t-intro p.big{font-size:clamp(24px,2.3vw,34px);line-height:1.2;letter-spacing:-.02em;margin:18px 0 22px}
+.t-intro p.big em{font-family:var(--serif);color:var(--lime)}
+.t-intro p{color:var(--muted)}
+.t-loc{background:var(--lime);color:var(--bg)}
+.t-loc .tlab{color:rgba(11,10,20,.6)}
+.t-loc h3{font-size:40px;line-height:1;margin-top:40px;letter-spacing:-.03em}
+.t-loc small{font-family:var(--mono);font-size:12px}
+.t-edu h3{font-family:var(--serif);font-weight:400;font-size:34px;line-height:1.05;margin-top:30px}
+.t-edu small{font-family:var(--mono);font-size:12px;color:var(--cyan)}
+.t-goal{grid-column:span 2;background:linear-gradient(120deg,var(--violet),var(--pink));border:none}
+.t-goal .tlab{color:rgba(255,255,255,.7)}
+.t-goal h3{font-size:clamp(24px,2.3vw,32px);line-height:1.15;margin-top:18px;letter-spacing:-.02em}
+.t-lang{display:flex;flex-direction:column;justify-content:space-between}
+.t-lang div{font-family:var(--serif);font-size:34px;font-style:italic;line-height:1.1}
+.t-trait{display:flex;flex-direction:column;justify-content:space-between}
+.t-trait .em{font-size:40px}
+.t-trait h3{font-size:22px;line-height:1.15}
+
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.svc{padding:34px 28px;border-radius:26px;border:1px solid var(--line);background:var(--card);position:relative;overflow:hidden;min-height:330px;display:flex;flex-direction:column;transition:.4s}
+.svc::before{content:"";position:absolute;inset:auto -40% -60% -40%;height:80%;background:radial-gradient(circle,var(--c),transparent 60%);opacity:0;transition:.5s}
+.svc:hover::before{opacity:.45}
+.svc:hover{transform:translateY(-8px)}
+.svc .no{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.svc .ic{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;margin:26px 0 22px;background:var(--c);color:var(--bg)}
+.svc .ic svg{width:26px;height:26px}
+.svc h3{font-size:24px;line-height:1.1;letter-spacing:-.02em;margin-bottom:12px;position:relative}
+.svc p{color:var(--muted);font-size:15px;position:relative}
+
+/* EXPERIENCE */
+.exp{display:grid;grid-template-columns:1fr 2fr;gap:5vw;align-items:start}
+.exp-side{position:sticky;top:120px}
+.exp-side .yr{font-size:clamp(80px,10vw,150px);font-weight:700;line-height:.85;letter-spacing:-.06em}
+.exp-side .yr span{font-family:var(--serif);font-weight:400;font-style:italic;color:var(--lime);font-size:.5em;letter-spacing:0}
+.exp-side p{color:var(--muted);font-family:var(--mono);font-size:13px;margin-top:16px}
+.job{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:40px;position:relative}
+.job-top{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:26px;border-bottom:1px solid var(--line)}
+.job h3{font-size:clamp(28px,3vw,40px);letter-spacing:-.03em;line-height:1.05}
+.job h3 em{font-family:var(--serif);font-weight:400;color:var(--pink)}
+.job .co{color:var(--muted);margin-top:6px}
+.pill{font-family:var(--mono);font-size:12px;padding:7px 14px;border-radius:100px;border:1px solid var(--line);height:fit-content}
+.pill.lime{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.timeline{list-style:none;margin-top:10px}
+.timeline li{display:grid;grid-template-columns:40px 1fr;gap:16px;padding:22px 0;border-bottom:1px dashed var(--line)}
+.timeline li:last-child{border:none}
+.timeline .b{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:600;background:rgba(139,92,255,.15);color:var(--violet)}
+.timeline h4{font-size:18px;font-weight:500;margin-bottom:4px}
+.timeline p{color:var(--muted);font-size:15px}
+.job-tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+
+/* PROJECT */
+.proj{display:grid;grid-template-columns:1.2fr 1fr;gap:4vw;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:32px;padding:clamp(24px,4vw,56px);overflow:hidden;position:relative}
+.screens{position:relative;height:440px}
+.win{position:absolute;border-radius:16px;overflow:hidden;background:#fff;color:#222;box-shadow:0 30px 60px -20px rgba(0,0,0,.7);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.win .bar{height:28px;background:#ececf3;display:flex;align-items:center;gap:6px;padding:0 12px}
+.win .bar i{width:9px;height:9px;border-radius:50%;background:#ff5f57}.win .bar i:nth-child(2){background:#febc2e}.win .bar i:nth-child(3){background:#28c840}
+.w-desk{width:88%;left:0;top:0;transform:rotate(-3deg)}
+.w-mob{width:30%;right:0;bottom:0;border-radius:24px;border:6px solid #1d1b30;transform:rotate(5deg)}
+.proj:hover .w-desk{transform:rotate(0) translateY(-6px)}
+.proj:hover .w-mob{transform:rotate(0) translateY(-14px)}
+.site{padding:16px;display:grid;gap:10px}
+.site .nv{display:flex;justify-content:space-between;align-items:center}
+.site .nv b{width:60px;height:12px;border-radius:4px;background:#1d1b30}
+.site .nv span{display:flex;gap:8px}.site .nv span i{width:30px;height:7px;border-radius:4px;background:#d8d6e5}
+.site .hb{height:150px;border-radius:12px;background:linear-gradient(120deg,var(--violet),var(--pink));padding:22px;display:flex;flex-direction:column;gap:9px;justify-content:center}
+.site .hb i{display:block;height:12px;border-radius:4px;background:rgba(255,255,255,.95);width:55%}
+.site .hb i:nth-child(2){width:38%;opacity:.7}
+.site .hb i:nth-child(3){width:80px;height:22px;background:var(--lime);border-radius:100px;margin-top:6px}
+.site .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.site .cards div{height:74px;border-radius:10px;background:#f1f0f7;border:1px solid #e3e1ee}
+.site.m .hb{height:110px;padding:14px}
+.site.m .cards{grid-template-columns:1fr}.site.m .cards div{height:40px}
+.proj-info .kicker{margin-bottom:12px}
+.proj-info h3{font-size:clamp(34px,3.8vw,54px);line-height:1;letter-spacing:-.035em;margin-bottom:18px}
+.proj-info h3 em{font-family:var(--serif);font-weight:400;color:var(--lime)}
+.proj-info p{color:var(--muted);margin-bottom:24px}
+.feat{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px}
+.feat div{padding:14px 16px;border-radius:14px;background:rgba(239,234,255,.04);border:1px solid var(--line);font-size:14px;display:flex;gap:10px;align-items:center}
+.feat div::before{content:"✓";color:var(--lime);font-weight:700}
+.pages{display:flex;gap:8px;flex-wrap:wrap}
+.pages span{font-family:var(--mono);font-size:12px;padding:6px 12px;border-radius:8px;background:rgba(61,226,255,.1);color:var(--cyan)}
+
+/* SKILLS */
+.sk-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
+.sk-tab{font-family:var(--grot);font-size:15px;padding:12px 20px;border-radius:100px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer;transition:.25s}
+.sk-tab:hover{color:var(--text);border-color:var(--text)}
+.sk-tab.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+.sk-tab .ct{font-family:var(--mono);font-size:11px;opacity:.6;margin-left:6px}
+.sk-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:16px}
+.sk-card{border-radius:26px;padding:28px;border:1px solid var(--line);background:var(--card);transition:opacity .4s,transform .4s,filter .4s}
+.sk-card.dim{opacity:.18;filter:grayscale(1);transform:scale(.97)}
+.sk-card.wp{grid-column:span 2;grid-row:span 2;background:linear-gradient(170deg,rgba(139,92,255,.22),var(--card) 60%);border-color:rgba(139,92,255,.4)}
+.sk-card.seo{grid-column:span 3;background:linear-gradient(170deg,rgba(255,79,163,.18),var(--card) 60%);border-color:rgba(255,79,163,.35)}
+.sk-card.host{grid-column:span 1;background:linear-gradient(170deg,rgba(61,226,255,.16),var(--card) 60%);border-color:rgba(61,226,255,.3)}
+.sk-card.fe{grid-column:span 2;background:linear-gradient(170deg,rgba(200,255,61,.14),var(--card) 60%);border-color:rgba(200,255,61,.3)}
+.sk-card.off{grid-column:span 3}
+.sk-card.tools{grid-column:span 2}
+.sk-card .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.sk-card h3{font-size:24px;letter-spacing:-.02em;line-height:1.1}
+.sk-card .cnt{font-family:var(--mono);font-size:12px;padding:5px 10px;border-radius:100px;background:rgba(239,234,255,.08)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{font-size:14px;padding:8px 14px;border-radius:12px;background:rgba(239,234,255,.05);border:1px solid var(--line);transition:.25s;cursor:default}
+.wp .tag:hover{background:var(--violet);border-color:var(--violet)}
+.seo .tag:hover{background:var(--pink);border-color:var(--pink)}
+.host .tag:hover{background:var(--cyan);color:var(--bg);border-color:var(--cyan)}
+.fe .tag:hover{background:var(--lime);color:var(--bg);border-color:var(--lime)}
+.off .tag:hover,.tools .tag:hover{background:var(--text);color:var(--bg)}
+.wp .tag{font-size:15px;padding:10px 16px}
+.wp .big-ic{font-size:96px;font-family:var(--serif);font-style:italic;line-height:1;color:var(--violet);margin-top:24px;opacity:.6}
+.tag small{font-family:var(--mono);font-size:10px;opacity:.55;margin-left:4px}
+
+/* PROCESS */
+.process{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:1px solid var(--line);border-radius:28px;overflow:hidden}
+.step{padding:36px 26px;border-right:1px solid var(--line);position:relative;transition:background .35s}
+.step:last-child{border:none}
+.step:hover{background:var(--card)}
+.step .sn{font-family:var(--serif);font-size:72px;font-style:italic;line-height:1;color:transparent;-webkit-text-stroke:1px var(--muted);transition:.35s}
+.step:hover .sn{color:var(--lime);-webkit-text-stroke-color:var(--lime)}
+.step h3{font-size:22px;margin:22px 0 10px;letter-spacing:-.02em}
+.step p{color:var(--muted);font-size:14px}
+
+/* EDUCATION */
+.edu-list{display:grid;gap:14px}
+.edu{display:grid;grid-template-columns:200px 1fr auto;align-items:center;gap:30px;padding:30px 34px;border-radius:24px;border:1px solid var(--line);background:var(--card);transition:.35s}
+.edu:hover{border-color:var(--pink);transform:translateX(10px)}
+.edu .y{font-family:var(--mono);color:var(--pink);font-size:14px}
+.edu h3{font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em;line-height:1.1}
+.edu h3 em{font-family:var(--serif);font-weight:400;color:var(--muted)}
+.edu .w{font-family:var(--mono);font-size:13px;color:var(--muted);text-align:right}
+
+/* CONTACT */
+.contact{margin:0 3vw 30px;border-radius:40px;padding:110px 5vw 70px;position:relative;overflow:hidden;
+  background:var(--lime);color:var(--bg)}
+.contact .kicker{color:var(--bg)}.contact .kicker::before{background:var(--bg)}
+.contact h2{font-size:clamp(56px,11vw,180px);line-height:.85;letter-spacing:-.055em;font-weight:700}
+.contact h2 em{font-family:var(--serif);font-weight:400}
+.contact .sub{font-size:20px;max-width:560px;margin:28px 0 50px}
+.c-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.c-card{background:var(--bg);color:var(--text);border-radius:22px;padding:26px;transition:.3s;display:block}
+.c-card:hover{transform:translateY(-6px) rotate(-1deg);background:var(--violet)}
+.c-card small{font-family:var(--mono);font-size:11px;color:var(--lime);text-transform:uppercase;letter-spacing:.1em;display:block;margin-bottom:14px}
+.c-card span{font-size:16px;word-break:break-word}
+.big-mail{display:inline-flex;align-items:center;gap:16px;margin-top:50px;font-size:clamp(20px,3vw,40px);font-weight:500;border-bottom:3px solid var(--bg);padding-bottom:6px;transition:gap .3s}
+.big-mail:hover{gap:28px}
+
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;padding:26px 5vw 40px;font-family:var(--mono);font-size:12px;color:var(--muted);position:relative;z-index:1}
+
+/* cursor */
+.cur{position:fixed;top:0;left:0;width:36px;height:36px;border:1.5px solid var(--lime);border-radius:50%;pointer-events:none;z-index:300;transform:translate(-50%,-50%);transition:width .25s,height .25s,background .25s;opacity:0}
+.cur.on{width:70px;height:70px;background:rgba(200,255,61,.15)}
+
+@media (max-width:1100px){
+  .services{grid-template-columns:repeat(2,1fr)}
+  .sk-grid{grid-template-columns:repeat(2,1fr)}
+  .sk-card.wp,.sk-card.seo,.sk-card.fe,.sk-card.off,.sk-card.tools{grid-column:span 2;grid-row:auto}
+  .sk-card.host{grid-column:span 2}
+  .process{grid-template-columns:1fr 1fr}
+  .step{border-bottom:1px solid var(--line)}
+  .c-grid{grid-template-columns:1fr 1fr}
+  .bento{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:820px){
+  nav a.l{display:none}
+  .hero{grid-template-columns:1fr;padding-top:110px}
+  .orbit{max-width:340px;margin-top:30px}
+  .hero-stats{gap:24px;flex-wrap:wrap}
+  .exp,.proj{grid-template-columns:1fr}
+  .exp-side{position:static}
+  .screens{height:300px}
+  .services,.process,.c-grid,.feat{grid-template-columns:1fr}
+  .bento{grid-template-columns:1fr}
+  .t-intro,.t-goal{grid-column:auto;grid-row:auto}
+  .edu{grid-template-columns:1fr;gap:6px;padding:24px}
+  .edu .w{text-align:left}
+  .job{padding:26px}
+  section{padding:90px 0}
+  .cur{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<div class="progress" id="prog"></div>
+<div class="orbs"><i></i><i></i><i></i></div>
+<div class="noise"></div>
+<div class="cur" id="cur"></div>
+
+<nav>
+  <a href="#top" class="logo">v</a>
+  <a class="l" href="#about">About</a>
+  <a class="l" href="#services">Services</a>
+  <a class="l" href="#work">Work</a>
+  <a class="l" href="#skills">Skills</a>
+  <a class="hire" href="#contact">Hire me</a>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<header class="hero wrap">
+  <div>
+    <div class="badge"><i></i>Available for frontend &amp; WordPress roles</div>
+    <h1>Hi, I'm<br><span class="serif grad">Vivek</span> Rathore.</h1>
+    <p class="role">A <b>WordPress &amp; Frontend Developer</b> from Indore who builds <span id="rot"></span></p>
+    <div class="cta">
+      <a href="#work" class="btn main">View my work →</a>
+      <a href="#contact" class="btn ghost">Get in touch</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="n">1<span>yr</span></div><div class="l">At Stack IT</div></div>
+      <div><div class="n">30<span>+</span></div><div class="l">Skills &amp; tools</div></div>
+      <div><div class="n">B.<span>Tech</span></div><div class="l">Computer Science</div></div>
+    </div>
+  </div>
+  <div class="orbit" aria-hidden="true">
+    <div class="ring">
+      <span class="planet p-wp">WordPress</span>
+      <span class="planet p-el">Elementor</span>
+      <span class="planet p-js">JavaScript</span>
+      <span class="planet p-seo">SEO</span>
+    </div>
+    <div class="ring r2">
+      <span class="planet p-css">HTML / CSS</span>
+      <span class="planet p-git">Git</span>
+    </div>
+    <div class="ring r3"></div>
+    <div class="core"><b>vR</b></div>
+  </div>
+</header>
+
+<div class="marquee" aria-hidden="true">
+  <div class="track">
+    <span>WordPress</span><span>Elementor Pro</span><span>Custom Themes</span><span>Plugins</span><span>On-Page SEO</span><span>Speed Optimization</span><span>HTML · CSS · JS</span><span>Deployment</span>
+    <span>WordPress</span><span>Elementor Pro</span><span>Custom Themes</span><span>Plugins</span><span>On-Page SEO</span><span>Speed Optimization</span><span>HTML · CSS · JS</span><span>Deployment</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="wrap">
+  <div class="head reveal">
+    <div><div class="kicker">01 — About</div><h2>A little <em>about me</em></h2></div>
+    <p>Frontend developer with a soft spot for WordPress: building it, tuning it and keeping it running smoothly.</p>
+  </div>
+  <div class="bento">
+    <div class="tile t-intro reveal">
+      <div class="tlab">Intro</div>
+      <p class="big">I turn designs into <em>fast, responsive</em> websites with HTML, CSS, JavaScript and WordPress.</p>
+      <p>I've worked on real-time client projects at Stack IT under senior developer guidance, building web pages, helping with website design and making pages responsive across devices. I enjoy the full journey of a WordPress site, from theme and plugin setup to SEO, speed and going live.</p>
+    </div>
+    <div class="tile t-loc reveal">
+      <div class="tlab">Based in</div>
+      <h3>Indore</h3>
+      <small>Madhya Pradesh, India</small>
+    </div>
+    <div class="tile t-edu reveal">
+      <div class="tlab">Education</div>
+      <h3>B.Tech in Computer Science</h3>
+      <small>RGPV · 2021–2025</small>
+    </div>
+    <div class="tile t-goal reveal">
+      <div class="tlab">What I'm looking for</div>
+      <h3>A role as a Frontend / WordPress Developer where I can use my skills, gain more practical experience and keep learning new technologies.</h3>
+    </div>
+    <div class="tile t-lang reveal">
+      <div class="tlab">Languages</div>
+      <div>Hindi<br>English</div>
+    </div>
+    <div class="tile t-trait reveal">
+      <div class="em">⚡</div>
+      <h3>Quick learner, team player &amp; problem solver</h3>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="wrap">
+  <div class="head reveal">
+    <div><div class="kicker">02 — What I do</div><h2>Services I <em>offer</em></h2></div>
+    <p>From the first page layout to the final deployment, here's how I can help.</p>
+  </div>
+  <div class="services">
+    <div class="svc reveal" style="--c:var(--violet)">
+      <div class="no">/01</div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M8 14h3"/></svg></div>
+      <h3>WordPress Website Development</h3>
+      <p>Complete WordPress sites built with Elementor / Elementor Pro, custom themes, custom post types and custom fields.</p>
+    </div>
+    <div class="svc reveal" style="--c:var(--pink)">
+      <div class="no">/02</div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.8-3.8a6 6 0 0 1-7.9 7.9l-6.9 6.9a2.1 2.1 0 0 1-3-3l6.9-6.9a6 6 0 0 1 7.9-7.9z"/></svg></div>
+      <h3>Theme &amp; Plugin Customization</h3>
+      <p>Theme customization, custom plugin development and extending WordPress with hooks &amp; filters.</p>
+    </div>
+    <div class="svc reveal" style="--c:var(--lime)">
+      <div class="no">/03</div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+      <h3>SEO &amp; Speed Optimization</h3>
+      <p>On-page SEO, meta titles &amp; descriptions, image optimization and faster load times on every device.</p>
+    </div>
+    <div class="svc reveal" style="--c:var(--cyan)">
+      <div class="no">/04</div>
+      <div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v13M7 10l5 5 5-5"/><path d="M5 21h14"/></svg></div>
+      <h3>Deployment &amp; Maintenance</h3>
+      <p>Hosting setup, FTP, migration &amp; backups, plus regular WordPress updates to keep sites safe and healthy.</p>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="work" class="wrap">
+  <div class="head reveal">
+    <div><div class="kicker">03 — Experience</div><h2>Where I've <em>worked</em></h2></div>
+  </div>
+  <div class="exp">
+    <div class="exp-side reveal">
+      <div class="yr">01<span> year</span></div>
+      <p>// of hands-on, real-time client work</p>
+    </div>
+    <div class="job reveal">
+      <div class="job-top">
+        <div>
+          <h3>Frontend Developer <em>@</em> Stack IT</h3>
+          <div class="co">Web development agency · Indore</div>
+        </div>
+        <span class="pill lime">1 Year</span>
+      </div>
+      <ul class="timeline">
+        <li><div class="b">01</div><div><h4>Real-time client projects</h4><p>Worked on live client projects under the guidance of senior developers.</p></div></li>
+        <li><div class="b">02</div><div><h4>Web page development</h4><p>Developed web pages using HTML, CSS and JavaScript.</p></div></li>
+        <li><div class="b">03</div><div><h4>Team collaboration</h4><p>Worked with the team to complete and deliver client projects.</p></div></li>
+        <li><div class="b">04</div><div><h4>Design &amp; responsiveness</h4><p>Helped with website design and built responsive pages that work across mobile, tablet and desktop.</p></div></li>
+      </ul>
+      <div class="job-tags">
+        <span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">JavaScript</span><span class="pill">WordPress</span><span class="pill">Responsive Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECT -->
+<section id="project" class="wrap">
+  <div class="head reveal">
+    <div><div class="kicker">04 — Featured project</div><h2>Selected <em>work</em></h2></div>
+  </div>
+  <div class="proj reveal">
+    <div class="screens">
+      <div class="win w-desk">
+        <div class="bar"><i></i><i></i><i></i></div>
+        <div class="site">
+          <div class="nv"><b></b><span><i></i><i></i><i></i><i></i></span></div>
+          <div class="hb"><i></i><i></i><i></i></div>
+          <div class="cards"><div></div><div></div><div></div></div>
+        </div>
+      </div>
+      <div class="win w-mob">
+        <div class="site m">
+          <div class="nv"><b></b></div>
+          <div class="hb"><i></i><i></i><i></i></div>
+          <div class="cards"><div></div><div></div></div>
+        </div>
+      </div>
+    </div>
+    <div class="proj-info">
+      <div class="kicker">WordPress · Elementor</div>
+      <h3>WordPress Website <em>Development</em></h3>
+      <p>Built a fully responsive business website using WordPress and Elementor. I designed every page, customized the theme, set up the plugins it needed and optimized the site for a better user experience on mobile and desktop.</p>
+      <div class="feat">
+        <div>Theme customization</div>
+        <div>Plugin setup</div>
+        <div>Mobile responsive</div>
+        <div>UX optimization</div>
+      </div>
+      <div class="pages"><span>/home</span><span>/about</span><span>/services</span><span>/contact</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" class="wrap">
+  <div class="head reveal">
+    <div><div class="kicker">05 — Skills</div><h2>My <em>toolkit</em></h2></div>
+    <p>Pick a category to highlight it, or hover any skill.</p>
+  </div>
+  <div class="sk-tabs reveal">
+    <button class="sk-tab on" data-f="all">All</button>
+    <button class="sk-tab" data-f="wp">WordPress<span class="ct">12</span></button>
+    <button class="sk-tab" data-f="seo">SEO &amp; Performance<span class="ct">7</span></button>
+    <button class="sk-tab" data-f="host">Hosting<span class="ct">4</span></button>
+    <button class="sk-tab" data-f="fe">Frontend<span class="ct">4</span></button>
+    <button class="sk-tab" data-f="off">Computer<span class="ct">4</span></button>
+  </div>
+  <div class="sk-grid">
+    <div class="sk-card wp reveal" data-c="wp">
+      <div class="top"><h3>WordPress Development</h3><span class="cnt">12</span></div>
+      <div class="tags">
+        <span class="tag">WordPress CMS</span>
+        <span class="tag">Elementor / Elementor Pro</span>
+        <span class="tag">Theme Customization</span>
+        <span class="tag">Custom Theme Development</span>
+        <span class="tag">Plugin Installation &amp; Configuration</span>
+        <span class="tag">Custom Plugin Development</span>
+        <span class="tag">WordPress Hooks &amp; Filters</span>
+        <span class="tag">Custom Post Types</span>
+        <span class="tag">Custom Fields</span>
+        <span class="tag">Admin &amp; Dashboard Management</span>
+        <span class="tag">Website Migration &amp; Backup</span>
+        <span class="tag">Updates &amp; Maintenance</span>
+      </div>
+      <div class="big-ic">wp.</div>
+    </div>
+    <div class="sk-card seo reveal" data-c="seo">
+      <div class="top"><h3>SEO &amp; Performance</h3><span class="cnt">7</span></div>
+      <div class="tags">
+        <span class="tag">On-Page SEO</span>
+        <span class="tag">Technical SEO Basics</span>
+        <span class="tag">SEO-friendly Website Structure</span>
+        <span class="tag">Meta Titles &amp; Descriptions</span>
+        <span class="tag">Image Optimization</span>
+        <span class="tag">Website Speed Optimization</span>
+        <span class="tag">Mobile Optimization</span>
+      </div>
+    </div>
+    <div class="sk-card host reveal" data-c="host">
+      <div class="top"><h3>Website &amp; Hosting</h3><span class="cnt">4</span></div>
+      <div class="tags">
+        <span class="tag">Web Hosting</span>
+        <span class="tag">FTP</span>
+        <span class="tag">Website Deployment</span>
+        <span class="tag">Git / GitHub</span>
+      </div>
+    </div>
+    <div class="sk-card fe reveal" data-c="fe">
+      <div class="top"><h3>Frontend</h3><span class="cnt">4</span></div>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">CSS</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">Responsive Web Design</span>
+      </div>
+    </div>
+    <div class="sk-card off reveal" data-c="off">
+      <div class="top"><h3>Computer Skills</h3><span class="cnt">4</span></div>
+      <div class="tags">
+        <span class="tag">MS Excel</span>
+        <span class="tag">MS Word</span>
+        <span class="tag">PowerPoint</span>
+        <span class="tag">Data Entry</span>
+      </div>
+    </div>
+    <div class="sk-card tools reveal" data-c="host">
+      <div class="top"><h3>Tools</h3><span class="cnt">2</span></div>
+      <div class="tags">
+        <span class="tag">Netlify<small>basic</small></span>
+        <span class="tag">Figma<small>basic design</small></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process" class="wrap">
+  <div class="head reveal">
+    <div><div class="kicker">06 — Process</div><h2>How I <em>build</em></h2></div>
+    <p>A simple, step-by-step way of taking a website from idea to launch.</p>
+  </div>
+  <div class="process reveal">
+    <div class="step"><div class="sn">01</div><h3>Plan</h3><p>Understand the goal, the pages needed and a structure that is SEO-friendly.</p></div>
+    <div class="step"><div class="sn">02</div><h3>Design</h3><p>Lay out pages and sections, with Figma for basic designs when needed.</p></div>
+    <div class="step"><div class="sn">03</div><h3>Build</h3><p>Develop with WordPress, Elementor, HTML, CSS and JS, plus custom themes and plugins.</p></div>
+    <div class="step"><div class="sn">04</div><h3>Optimize</h3><p>Responsive checks, image optimization, meta tags and speed tuning.</p></div>
+    <div class="step"><div class="sn">05</div><h3>Launch</h3><p>Deploy via hosting/FTP, set up backups and keep it updated.</p></div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education" class="wrap">
+  <div class="head reveal">
+    <div><div class="kicker">07 — Education</div><h2>Academic <em>journey</em></h2></div>
+  </div>
+  <div class="edu-list">
+    <div class="edu reveal"><div class="y">2021 — 2025</div><h3>B.Tech <em>in</em> Computer Science</h3><div class="w">RGPV University, Bhopal</div></div>
+    <div class="edu reveal"><div class="y">2021</div><h3>Class XII <em>· Higher Secondary</em></h3><div class="w">MP Board</div></div>
+    <div class="edu reveal"><div class="y">2019</div><h3>Class X <em>· Secondary</em></h3><div class="w">MP Board</div></div>
+  </div>
+</section>
+
+</main>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+  <div class="kicker">08 — Contact</div>
+  <h2>Let's build<br>something <em>great.</em></h2>
+  <p class="sub">Looking for a Frontend or WordPress developer? I'd love to hear about your team or project.</p>
+  <div class="c-grid">
+    <a class="c-card" href="mailto:rathorevivek814@gmail.com"><small>Email</small><span>rathorevivek814@gmail.com</span></a>
+    <a class="c-card" href="tel:+919713385258"><small>Phone</small><span>+91 97133 85258</span></a>
+    <a class="c-card" href="https://www.linkedin.com/in/vivek-rathore-291952392/" target="_blank" rel="noopener"><small>LinkedIn</small><span>vivek-rathore ↗</span></a>
+    <div class="c-card"><small>Location</small><span>Panchwati Colony, near Dewas Naka, Indore</span></div>
+  </div>
+  <a class="big-mail" href="mailto:rathorevivek814@gmail.com">Say hello <span>→</span></a>
+</section>
+
+<footer>
+  <span>© <span id="yr"></span> Vivek Rathore · WordPress &amp; Frontend Developer</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+
+<script>
+// rotating words
+const words=['WordPress websites.','custom themes.','custom plugins.','SEO-friendly pages.','fast, responsive UIs.'];
+const rot=document.getElementById('rot');let w=0,i=0,d=false;
+(function t(){const s=words[w];rot.textContent=s.slice(0,i);
+  if(!d&&i<s.length){i++;setTimeout(t,70)}else if(!d){d=true;setTimeout(t,1500)}
+  else if(i>0){i--;setTimeout(t,35)}else{d=false;w=(w+1)%words.length;setTimeout(t,250)}})();
+
+// reveal
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach((r,k)=>{r.style.transitionDelay=(k%4)*0.07+'s';io.observe(r)});
+
+// scroll progress + active nav
+const prog=document.getElementById('prog');
+const links=[...document.querySelectorAll('nav a.l')];
+addEventListener('scroll',()=>{
+  const h=document.documentElement;prog.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight))*100+'%';
+  let cur='';document.querySelectorAll('section[id]').forEach(s=>{if(scrollY>=s.offsetTop-200)cur=s.id});
+  links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+cur));
+});
+
+// skill filter
+document.querySelectorAll('.sk-tab').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('.sk-tab').forEach(x=>x.classList.remove('on'));b.classList.add('on');
+  const f=b.dataset.f;
+  document.querySelectorAll('.sk-card').forEach(c=>c.classList.toggle('dim',f!=='all'&&c.dataset.c!==f));
+}));
+
+// cursor
+const cur=document.getElementById('cur');
+addEventListener('mousemove',e=>{cur.style.opacity=1;cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px'});
+document.querySelectorAll('a,button,.tile,.svc,.tag').forEach(el=>{
+  el.addEventListener('mouseenter',()=>cur.classList.add('on'));
+  el.addEventListener('mouseleave',()=>cur.classList.remove('on'));
+});
+
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
